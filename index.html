@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>system.terminal</title>
+    <style>
+      body {
+        background-color: #0b0c10;
+        color: #00ff66;
+        font-family: "Courier New", Courier, monospace;
+        margin: 0;
+        padding: 20px;
+        height: 100vh;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+      }
+      #output {
+        flex-grow: 1;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        line-height: 1.5;
+      }
+      .input-line {
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+      }
+      .prompt {
+        color: #ff2a5f;
+        margin-right: 8px;
+        font-weight: bold;
+      }
+      input {
+        background: transparent;
+        border: none;
+        color: #00ff66;
+        font-family: inherit;
+        font-size: 16px;
+        outline: none;
+        flex-grow: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="output">
+Booting system... [OK]
+Connected to node: uiojanuary-byte
+Type 'help' to see available commands.
+    </div>
+    <div class="input-line">
+      <span class="prompt">guest@matrix:~$</span>
+      <input type="text" id="cmd" autofocus autocomplete="off" />
+    </div>
+
+    <script>
+      const input = document.getElementById("cmd");
+      const output = document.getElementById("output");
+
+      const commands = {
+        help: "Available commands: help, whoami, status, joke, clear",
+        whoami: "guest user visiting my first live GitHub project.",
+        status: "System online. Coffee level: critical. Ready for Sem 2.",
+        joke: "Why do programmers prefer dark mode? Because light attracts bugs.",
+        clear: () => { output.innerHTML = ""; return ""; }
+      };
+
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          const val = input.value.trim().toLowerCase();
+          output.innerHTML += `\n<span style="color:#ff2a5f">guest@matrix:~$</span> ${val}`;
+          if (commands[val]) {
+            const res = typeof commands[val] === "function" ? commands[val]() : commands[val];
+            if (res) output.innerHTML += `\n${res}`;
+          } else if (val !== "") {
+            output.innerHTML += `\nCommand not found: ${val}. Type 'help'.`;
+          }
+          input.value = "";
+          output.scrollTop = output.scrollHeight;
+        }
+      });
+    </script>
+  </body>
+</html>
